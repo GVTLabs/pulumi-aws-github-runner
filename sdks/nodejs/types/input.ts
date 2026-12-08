@@ -736,6 +736,8 @@ export interface GlobalConfigStorageProviderAwsSsmHousekeeperLambdaArtifactS3Arg
 }
 
 export interface GlobalConfigStorageProviderAwsSsmParametersArgs {
+    max_concurrent_invocations?: pulumi.Input<number | undefined>;
+    max_writes_per_second?: pulumi.Input<number | undefined>;
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
 
@@ -1471,6 +1473,8 @@ export interface MultiRunnerConfigStorageProviderAwsSsmHousekeeperLambdaArtifact
 }
 
 export interface MultiRunnerConfigStorageProviderAwsSsmParametersArgs {
+    max_concurrent_invocations?: pulumi.Input<number | undefined>;
+    max_writes_per_second?: pulumi.Input<number | undefined>;
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
 

@@ -12,6 +12,12 @@ namespace Pulumi.GithubRunner.Inputs
 
     public sealed class GlobalConfigStorageProviderAwsSsmParametersArgs : global::Pulumi.ResourceArgs
     {
+        [Input("max_concurrent_invocations")]
+        public Input<double>? Max_concurrent_invocations { get; set; }
+
+        [Input("max_writes_per_second")]
+        public Input<double>? Max_writes_per_second { get; set; }
+
         [Input("tags")]
         private InputMap<string>? _tags;
         public InputMap<string> Tags

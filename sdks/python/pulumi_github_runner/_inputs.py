@@ -6170,14 +6170,40 @@ class GlobalConfigStorageProviderAwsSsmHousekeeperLambdaArtifactS3Args:
 
 
 class GlobalConfigStorageProviderAwsSsmParametersArgsDict(TypedDict):
+    max_concurrent_invocations: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    max_writes_per_second: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class GlobalConfigStorageProviderAwsSsmParametersArgs:
     def __init__(__self__, *,
+                 max_concurrent_invocations: pulumi.Input[Optional[_builtins.float]] = None,
+                 max_writes_per_second: pulumi.Input[Optional[_builtins.float]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        if max_concurrent_invocations is not None:
+            pulumi.set(__self__, "max_concurrent_invocations", max_concurrent_invocations)
+        if max_writes_per_second is not None:
+            pulumi.set(__self__, "max_writes_per_second", max_writes_per_second)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+
+    @_builtins.property
+    @pulumi.getter
+    def max_concurrent_invocations(self) -> pulumi.Input[Optional[_builtins.float]]:
+        return pulumi.get(self, "max_concurrent_invocations")
+
+    @max_concurrent_invocations.setter
+    def max_concurrent_invocations(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "max_concurrent_invocations", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def max_writes_per_second(self) -> pulumi.Input[Optional[_builtins.float]]:
+        return pulumi.get(self, "max_writes_per_second")
+
+    @max_writes_per_second.setter
+    def max_writes_per_second(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "max_writes_per_second", value)
 
     @_builtins.property
     @pulumi.getter
@@ -12813,14 +12839,40 @@ class MultiRunnerConfigStorageProviderAwsSsmHousekeeperLambdaArtifactS3Args:
 
 
 class MultiRunnerConfigStorageProviderAwsSsmParametersArgsDict(TypedDict):
+    max_concurrent_invocations: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    max_writes_per_second: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class MultiRunnerConfigStorageProviderAwsSsmParametersArgs:
     def __init__(__self__, *,
+                 max_concurrent_invocations: pulumi.Input[Optional[_builtins.float]] = None,
+                 max_writes_per_second: pulumi.Input[Optional[_builtins.float]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        if max_concurrent_invocations is not None:
+            pulumi.set(__self__, "max_concurrent_invocations", max_concurrent_invocations)
+        if max_writes_per_second is not None:
+            pulumi.set(__self__, "max_writes_per_second", max_writes_per_second)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+
+    @_builtins.property
+    @pulumi.getter
+    def max_concurrent_invocations(self) -> pulumi.Input[Optional[_builtins.float]]:
+        return pulumi.get(self, "max_concurrent_invocations")
+
+    @max_concurrent_invocations.setter
+    def max_concurrent_invocations(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "max_concurrent_invocations", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def max_writes_per_second(self) -> pulumi.Input[Optional[_builtins.float]]:
+        return pulumi.get(self, "max_writes_per_second")
+
+    @max_writes_per_second.setter
+    def max_writes_per_second(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "max_writes_per_second", value)
 
     @_builtins.property
     @pulumi.getter

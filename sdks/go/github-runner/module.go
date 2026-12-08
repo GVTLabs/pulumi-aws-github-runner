@@ -399,6 +399,8 @@ type moduleArgs struct {
 	//   aws.ssm.kms_key_id: "KMS key ID used to encrypt SSM parameters."
 	//   aws.ssm.tags: "Tags applied to SSM resources."
 	//   aws.ssm.parameters.tags: "Tags applied to runner configuration parameters."
+	//   aws.ssm.parameters.max_concurrent_invocations: "Expected number of concurrent scale-up and pool Lambda invocations writing to Parameter Store, used to pace each invocation's writes to a share of the account-wide write-rate limit."
+	//   aws.ssm.parameters.max_writes_per_second: "Parameter Store write rate to pace against, in writes per second. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled."
 	//   aws.ssm.housekeeper.schedule_expression: "Schedule for the SSM parameter housekeeper."
 	//   aws.ssm.housekeeper.state: "EventBridge rule state for the SSM housekeeper."
 	//   aws.ssm.housekeeper.tags: "Tags applied to the SSM housekeeper resources."
@@ -519,6 +521,7 @@ type moduleArgs struct {
 	//         subnet_ids: "List of subnets in which the action runners will be launched, the subnets needs to be subnets in the `vpc_id`. If not set, uses the value of `var.subnet_ids`."
 	//         idle_config: "List of time period that can be defined as cron expression to keep a minimum amount of runners active instead of scaling down to 0. By defining this list you can ensure that in time periods that match the cron expression within 5 seconds a runner is kept idle."
 	//         license_specifications: "Optional EC2 License Manager license configuration ARNs for the runner launch template. Required for macOS dedicated-host runners when the host resource group uses a Mac dedicated host license configuration."
+	//         network_interfaces: "Advanced network interface configuration for the runner launch template. Leave unset to keep using `associate_public_ipv4_address` for a simple single-interface setup. When set, security groups are set on the interfaces, not on the instance. An interface without `security_groups` gets the managed security group and `runner_additional_security_group_ids`, unless it attaches an existing `network_interface_id`."
 	//         use_dedicated_host: "Experimental! Can be removed / changed without trigger a major release. Whether to use EC2 dedicated hosts for the runners. Needed for macos runners Note that using dedicated hosts can increase cost significantly."
 	//         runner_log_files: "(optional) Replaces the module default cloudwatch log config. See https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html for details."
 	//         block_device_mappings: "The EC2 instance block device configuration. Takes the following keys: `device_name`, `delete_on_termination`, `volume_type`, `volume_size`, `encrypted`, `iops`, `throughput`, `kms_key_id`, `snapshot_id`, `volume_initialization_rate`."
@@ -614,6 +617,10 @@ type moduleArgs struct {
 	Scale_down_lambda_memory_size *float64 `pulumi:"scale_down_lambda_memory_size"`
 	// Memory size limit in MB for scale_up lambda.
 	Scale_up_lambda_memory_size *float64 `pulumi:"scale_up_lambda_memory_size"`
+	// Expected number of concurrent scale-up/pool lambda invocations writing to Parameter Store, used to pace each invocation's writes to a share of the account-wide write-rate limit. Applies to all runner configurations.
+	Ssm_parameter_store_max_concurrent_invocations *float64 `pulumi:"ssm_parameter_store_max_concurrent_invocations"`
+	// Parameter Store write rate to pace against, in writes/second, shared by all scale-up and pool invocations. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled. Applies to all runner configurations.
+	Ssm_parameter_store_max_writes_per_second *float64 `pulumi:"ssm_parameter_store_max_writes_per_second"`
 	// The root path used in SSM to store configuration and secrets.
 	Ssm_paths *SsmPaths `pulumi:"ssm_paths"`
 	// Option to disable EventBridge Lambda trigger for the binary syncer, useful to stop automatic updates of binary distribution
@@ -958,6 +965,8 @@ type ModuleArgs struct {
 	//   aws.ssm.kms_key_id: "KMS key ID used to encrypt SSM parameters."
 	//   aws.ssm.tags: "Tags applied to SSM resources."
 	//   aws.ssm.parameters.tags: "Tags applied to runner configuration parameters."
+	//   aws.ssm.parameters.max_concurrent_invocations: "Expected number of concurrent scale-up and pool Lambda invocations writing to Parameter Store, used to pace each invocation's writes to a share of the account-wide write-rate limit."
+	//   aws.ssm.parameters.max_writes_per_second: "Parameter Store write rate to pace against, in writes per second. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled."
 	//   aws.ssm.housekeeper.schedule_expression: "Schedule for the SSM parameter housekeeper."
 	//   aws.ssm.housekeeper.state: "EventBridge rule state for the SSM housekeeper."
 	//   aws.ssm.housekeeper.tags: "Tags applied to the SSM housekeeper resources."
@@ -1078,6 +1087,7 @@ type ModuleArgs struct {
 	//         subnet_ids: "List of subnets in which the action runners will be launched, the subnets needs to be subnets in the `vpc_id`. If not set, uses the value of `var.subnet_ids`."
 	//         idle_config: "List of time period that can be defined as cron expression to keep a minimum amount of runners active instead of scaling down to 0. By defining this list you can ensure that in time periods that match the cron expression within 5 seconds a runner is kept idle."
 	//         license_specifications: "Optional EC2 License Manager license configuration ARNs for the runner launch template. Required for macOS dedicated-host runners when the host resource group uses a Mac dedicated host license configuration."
+	//         network_interfaces: "Advanced network interface configuration for the runner launch template. Leave unset to keep using `associate_public_ipv4_address` for a simple single-interface setup. When set, security groups are set on the interfaces, not on the instance. An interface without `security_groups` gets the managed security group and `runner_additional_security_group_ids`, unless it attaches an existing `network_interface_id`."
 	//         use_dedicated_host: "Experimental! Can be removed / changed without trigger a major release. Whether to use EC2 dedicated hosts for the runners. Needed for macos runners Note that using dedicated hosts can increase cost significantly."
 	//         runner_log_files: "(optional) Replaces the module default cloudwatch log config. See https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html for details."
 	//         block_device_mappings: "The EC2 instance block device configuration. Takes the following keys: `device_name`, `delete_on_termination`, `volume_type`, `volume_size`, `encrypted`, `iops`, `throughput`, `kms_key_id`, `snapshot_id`, `volume_initialization_rate`."
@@ -1173,6 +1183,10 @@ type ModuleArgs struct {
 	Scale_down_lambda_memory_size pulumi.Float64PtrInput
 	// Memory size limit in MB for scale_up lambda.
 	Scale_up_lambda_memory_size pulumi.Float64PtrInput
+	// Expected number of concurrent scale-up/pool lambda invocations writing to Parameter Store, used to pace each invocation's writes to a share of the account-wide write-rate limit. Applies to all runner configurations.
+	Ssm_parameter_store_max_concurrent_invocations pulumi.Float64PtrInput
+	// Parameter Store write rate to pace against, in writes/second, shared by all scale-up and pool invocations. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled. Applies to all runner configurations.
+	Ssm_parameter_store_max_writes_per_second pulumi.Float64PtrInput
 	// The root path used in SSM to store configuration and secrets.
 	Ssm_paths SsmPathsPtrInput
 	// Option to disable EventBridge Lambda trigger for the binary syncer, useful to stop automatic updates of binary distribution

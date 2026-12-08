@@ -9,7 +9,7 @@ from setuptools.command.install import install
 from subprocess import check_call
 
 
-VERSION = "8.1.1"
+VERSION = "8.1.2"
 def readme():
     try:
         with open('README.md', encoding='utf-8') as f:

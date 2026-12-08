@@ -928,6 +928,8 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
      *   aws.ssm.kms_key_id: &#34;KMS key ID used to encrypt SSM parameters.&#34;
      *   aws.ssm.tags: &#34;Tags applied to SSM resources.&#34;
      *   aws.ssm.parameters.tags: &#34;Tags applied to runner configuration parameters.&#34;
+     *   aws.ssm.parameters.max_concurrent_invocations: &#34;Expected number of concurrent scale-up and pool Lambda invocations writing to Parameter Store, used to pace each invocation&#39;s writes to a share of the account-wide write-rate limit.&#34;
+     *   aws.ssm.parameters.max_writes_per_second: &#34;Parameter Store write rate to pace against, in writes per second. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled.&#34;
      *   aws.ssm.housekeeper.schedule_expression: &#34;Schedule for the SSM parameter housekeeper.&#34;
      *   aws.ssm.housekeeper.state: &#34;EventBridge rule state for the SSM housekeeper.&#34;
      *   aws.ssm.housekeeper.tags: &#34;Tags applied to the SSM housekeeper resources.&#34;
@@ -957,6 +959,8 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
      *   aws.ssm.kms_key_id: &#34;KMS key ID used to encrypt SSM parameters.&#34;
      *   aws.ssm.tags: &#34;Tags applied to SSM resources.&#34;
      *   aws.ssm.parameters.tags: &#34;Tags applied to runner configuration parameters.&#34;
+     *   aws.ssm.parameters.max_concurrent_invocations: &#34;Expected number of concurrent scale-up and pool Lambda invocations writing to Parameter Store, used to pace each invocation&#39;s writes to a share of the account-wide write-rate limit.&#34;
+     *   aws.ssm.parameters.max_writes_per_second: &#34;Parameter Store write rate to pace against, in writes per second. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled.&#34;
      *   aws.ssm.housekeeper.schedule_expression: &#34;Schedule for the SSM parameter housekeeper.&#34;
      *   aws.ssm.housekeeper.state: &#34;EventBridge rule state for the SSM housekeeper.&#34;
      *   aws.ssm.housekeeper.tags: &#34;Tags applied to the SSM housekeeper resources.&#34;
@@ -1352,6 +1356,7 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
      *         subnet_ids: &#34;List of subnets in which the action runners will be launched, the subnets needs to be subnets in the `vpc_id`. If not set, uses the value of `var.subnet_ids`.&#34;
      *         idle_config: &#34;List of time period that can be defined as cron expression to keep a minimum amount of runners active instead of scaling down to 0. By defining this list you can ensure that in time periods that match the cron expression within 5 seconds a runner is kept idle.&#34;
      *         license_specifications: &#34;Optional EC2 License Manager license configuration ARNs for the runner launch template. Required for macOS dedicated-host runners when the host resource group uses a Mac dedicated host license configuration.&#34;
+     *         network_interfaces: &#34;Advanced network interface configuration for the runner launch template. Leave unset to keep using `associate_public_ipv4_address` for a simple single-interface setup. When set, security groups are set on the interfaces, not on the instance. An interface without `security_groups` gets the managed security group and `runner_additional_security_group_ids`, unless it attaches an existing `network_interface_id`.&#34;
      *         use_dedicated_host: &#34;Experimental! Can be removed / changed without trigger a major release. Whether to use EC2 dedicated hosts for the runners. Needed for macos runners Note that using dedicated hosts can increase cost significantly.&#34;
      *         runner_log_files: &#34;(optional) Replaces the module default cloudwatch log config. See https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html for details.&#34;
      *         block_device_mappings: &#34;The EC2 instance block device configuration. Takes the following keys: `device_name`, `delete_on_termination`, `volume_type`, `volume_size`, `encrypted`, `iops`, `throughput`, `kms_key_id`, `snapshot_id`, `volume_initialization_rate`.&#34;
@@ -1454,6 +1459,7 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
      *         subnet_ids: &#34;List of subnets in which the action runners will be launched, the subnets needs to be subnets in the `vpc_id`. If not set, uses the value of `var.subnet_ids`.&#34;
      *         idle_config: &#34;List of time period that can be defined as cron expression to keep a minimum amount of runners active instead of scaling down to 0. By defining this list you can ensure that in time periods that match the cron expression within 5 seconds a runner is kept idle.&#34;
      *         license_specifications: &#34;Optional EC2 License Manager license configuration ARNs for the runner launch template. Required for macOS dedicated-host runners when the host resource group uses a Mac dedicated host license configuration.&#34;
+     *         network_interfaces: &#34;Advanced network interface configuration for the runner launch template. Leave unset to keep using `associate_public_ipv4_address` for a simple single-interface setup. When set, security groups are set on the interfaces, not on the instance. An interface without `security_groups` gets the managed security group and `runner_additional_security_group_ids`, unless it attaches an existing `network_interface_id`.&#34;
      *         use_dedicated_host: &#34;Experimental! Can be removed / changed without trigger a major release. Whether to use EC2 dedicated hosts for the runners. Needed for macos runners Note that using dedicated hosts can increase cost significantly.&#34;
      *         runner_log_files: &#34;(optional) Replaces the module default cloudwatch log config. See https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html for details.&#34;
      *         block_device_mappings: &#34;The EC2 instance block device configuration. Takes the following keys: `device_name`, `delete_on_termination`, `volume_type`, `volume_size`, `encrypted`, `iops`, `throughput`, `kms_key_id`, `snapshot_id`, `volume_initialization_rate`.&#34;
@@ -1886,6 +1892,36 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Expected number of concurrent scale-up/pool lambda invocations writing to Parameter Store, used to pace each invocation&#39;s writes to a share of the account-wide write-rate limit. Applies to all runner configurations.
+     * 
+     */
+    @Import(name="ssm_parameter_store_max_concurrent_invocations")
+    private @Nullable Output<Double> ssm_parameter_store_max_concurrent_invocations;
+
+    /**
+     * @return Expected number of concurrent scale-up/pool lambda invocations writing to Parameter Store, used to pace each invocation&#39;s writes to a share of the account-wide write-rate limit. Applies to all runner configurations.
+     * 
+     */
+    public Optional<Output<Double>> ssm_parameter_store_max_concurrent_invocations() {
+        return Optional.ofNullable(this.ssm_parameter_store_max_concurrent_invocations);
+    }
+
+    /**
+     * Parameter Store write rate to pace against, in writes/second, shared by all scale-up and pool invocations. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled. Applies to all runner configurations.
+     * 
+     */
+    @Import(name="ssm_parameter_store_max_writes_per_second")
+    private @Nullable Output<Double> ssm_parameter_store_max_writes_per_second;
+
+    /**
+     * @return Parameter Store write rate to pace against, in writes/second, shared by all scale-up and pool invocations. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled. Applies to all runner configurations.
+     * 
+     */
+    public Optional<Output<Double>> ssm_parameter_store_max_writes_per_second() {
+        return Optional.ofNullable(this.ssm_parameter_store_max_writes_per_second);
+    }
+
+    /**
      * The root path used in SSM to store configuration and secrets.
      * 
      */
@@ -2185,6 +2221,8 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
         this.runners_ssm_housekeeper = $.runners_ssm_housekeeper;
         this.scale_down_lambda_memory_size = $.scale_down_lambda_memory_size;
         this.scale_up_lambda_memory_size = $.scale_up_lambda_memory_size;
+        this.ssm_parameter_store_max_concurrent_invocations = $.ssm_parameter_store_max_concurrent_invocations;
+        this.ssm_parameter_store_max_writes_per_second = $.ssm_parameter_store_max_writes_per_second;
         this.ssm_paths = $.ssm_paths;
         this.state_event_rule_binaries_syncer = $.state_event_rule_binaries_syncer;
         this.subnet_ids = $.subnet_ids;
@@ -3287,6 +3325,8 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
          *   aws.ssm.kms_key_id: &#34;KMS key ID used to encrypt SSM parameters.&#34;
          *   aws.ssm.tags: &#34;Tags applied to SSM resources.&#34;
          *   aws.ssm.parameters.tags: &#34;Tags applied to runner configuration parameters.&#34;
+         *   aws.ssm.parameters.max_concurrent_invocations: &#34;Expected number of concurrent scale-up and pool Lambda invocations writing to Parameter Store, used to pace each invocation&#39;s writes to a share of the account-wide write-rate limit.&#34;
+         *   aws.ssm.parameters.max_writes_per_second: &#34;Parameter Store write rate to pace against, in writes per second. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled.&#34;
          *   aws.ssm.housekeeper.schedule_expression: &#34;Schedule for the SSM parameter housekeeper.&#34;
          *   aws.ssm.housekeeper.state: &#34;EventBridge rule state for the SSM housekeeper.&#34;
          *   aws.ssm.housekeeper.tags: &#34;Tags applied to the SSM housekeeper resources.&#34;
@@ -3320,6 +3360,8 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
          *   aws.ssm.kms_key_id: &#34;KMS key ID used to encrypt SSM parameters.&#34;
          *   aws.ssm.tags: &#34;Tags applied to SSM resources.&#34;
          *   aws.ssm.parameters.tags: &#34;Tags applied to runner configuration parameters.&#34;
+         *   aws.ssm.parameters.max_concurrent_invocations: &#34;Expected number of concurrent scale-up and pool Lambda invocations writing to Parameter Store, used to pace each invocation&#39;s writes to a share of the account-wide write-rate limit.&#34;
+         *   aws.ssm.parameters.max_writes_per_second: &#34;Parameter Store write rate to pace against, in writes per second. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled.&#34;
          *   aws.ssm.housekeeper.schedule_expression: &#34;Schedule for the SSM parameter housekeeper.&#34;
          *   aws.ssm.housekeeper.state: &#34;EventBridge rule state for the SSM housekeeper.&#34;
          *   aws.ssm.housekeeper.tags: &#34;Tags applied to the SSM housekeeper resources.&#34;
@@ -3867,6 +3909,7 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
          *         subnet_ids: &#34;List of subnets in which the action runners will be launched, the subnets needs to be subnets in the `vpc_id`. If not set, uses the value of `var.subnet_ids`.&#34;
          *         idle_config: &#34;List of time period that can be defined as cron expression to keep a minimum amount of runners active instead of scaling down to 0. By defining this list you can ensure that in time periods that match the cron expression within 5 seconds a runner is kept idle.&#34;
          *         license_specifications: &#34;Optional EC2 License Manager license configuration ARNs for the runner launch template. Required for macOS dedicated-host runners when the host resource group uses a Mac dedicated host license configuration.&#34;
+         *         network_interfaces: &#34;Advanced network interface configuration for the runner launch template. Leave unset to keep using `associate_public_ipv4_address` for a simple single-interface setup. When set, security groups are set on the interfaces, not on the instance. An interface without `security_groups` gets the managed security group and `runner_additional_security_group_ids`, unless it attaches an existing `network_interface_id`.&#34;
          *         use_dedicated_host: &#34;Experimental! Can be removed / changed without trigger a major release. Whether to use EC2 dedicated hosts for the runners. Needed for macos runners Note that using dedicated hosts can increase cost significantly.&#34;
          *         runner_log_files: &#34;(optional) Replaces the module default cloudwatch log config. See https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html for details.&#34;
          *         block_device_mappings: &#34;The EC2 instance block device configuration. Takes the following keys: `device_name`, `delete_on_termination`, `volume_type`, `volume_size`, `encrypted`, `iops`, `throughput`, `kms_key_id`, `snapshot_id`, `volume_initialization_rate`.&#34;
@@ -3973,6 +4016,7 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
          *         subnet_ids: &#34;List of subnets in which the action runners will be launched, the subnets needs to be subnets in the `vpc_id`. If not set, uses the value of `var.subnet_ids`.&#34;
          *         idle_config: &#34;List of time period that can be defined as cron expression to keep a minimum amount of runners active instead of scaling down to 0. By defining this list you can ensure that in time periods that match the cron expression within 5 seconds a runner is kept idle.&#34;
          *         license_specifications: &#34;Optional EC2 License Manager license configuration ARNs for the runner launch template. Required for macOS dedicated-host runners when the host resource group uses a Mac dedicated host license configuration.&#34;
+         *         network_interfaces: &#34;Advanced network interface configuration for the runner launch template. Leave unset to keep using `associate_public_ipv4_address` for a simple single-interface setup. When set, security groups are set on the interfaces, not on the instance. An interface without `security_groups` gets the managed security group and `runner_additional_security_group_ids`, unless it attaches an existing `network_interface_id`.&#34;
          *         use_dedicated_host: &#34;Experimental! Can be removed / changed without trigger a major release. Whether to use EC2 dedicated hosts for the runners. Needed for macos runners Note that using dedicated hosts can increase cost significantly.&#34;
          *         runner_log_files: &#34;(optional) Replaces the module default cloudwatch log config. See https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html for details.&#34;
          *         block_device_mappings: &#34;The EC2 instance block device configuration. Takes the following keys: `device_name`, `delete_on_termination`, `volume_type`, `volume_size`, `encrypted`, `iops`, `throughput`, `kms_key_id`, `snapshot_id`, `volume_initialization_rate`.&#34;
@@ -4584,6 +4628,48 @@ public final class ModuleArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder scale_up_lambda_memory_size(Double scale_up_lambda_memory_size) {
             return scale_up_lambda_memory_size(Output.of(scale_up_lambda_memory_size));
+        }
+
+        /**
+         * @param ssm_parameter_store_max_concurrent_invocations Expected number of concurrent scale-up/pool lambda invocations writing to Parameter Store, used to pace each invocation&#39;s writes to a share of the account-wide write-rate limit. Applies to all runner configurations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ssm_parameter_store_max_concurrent_invocations(@Nullable Output<Double> ssm_parameter_store_max_concurrent_invocations) {
+            $.ssm_parameter_store_max_concurrent_invocations = ssm_parameter_store_max_concurrent_invocations;
+            return this;
+        }
+
+        /**
+         * @param ssm_parameter_store_max_concurrent_invocations Expected number of concurrent scale-up/pool lambda invocations writing to Parameter Store, used to pace each invocation&#39;s writes to a share of the account-wide write-rate limit. Applies to all runner configurations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ssm_parameter_store_max_concurrent_invocations(Double ssm_parameter_store_max_concurrent_invocations) {
+            return ssm_parameter_store_max_concurrent_invocations(Output.of(ssm_parameter_store_max_concurrent_invocations));
+        }
+
+        /**
+         * @param ssm_parameter_store_max_writes_per_second Parameter Store write rate to pace against, in writes/second, shared by all scale-up and pool invocations. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled. Applies to all runner configurations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ssm_parameter_store_max_writes_per_second(@Nullable Output<Double> ssm_parameter_store_max_writes_per_second) {
+            $.ssm_parameter_store_max_writes_per_second = ssm_parameter_store_max_writes_per_second;
+            return this;
+        }
+
+        /**
+         * @param ssm_parameter_store_max_writes_per_second Parameter Store write rate to pace against, in writes/second, shared by all scale-up and pool invocations. AWS documents a PutParameter quota of 3 TPS per account and Region (10 TPS with higher throughput enabled). The default of 40 keeps the previous pacing; lower it if PutParameter calls are throttled. Applies to all runner configurations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ssm_parameter_store_max_writes_per_second(Double ssm_parameter_store_max_writes_per_second) {
+            return ssm_parameter_store_max_writes_per_second(Output.of(ssm_parameter_store_max_writes_per_second));
         }
 
         /**

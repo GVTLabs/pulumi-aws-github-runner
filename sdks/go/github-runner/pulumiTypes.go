@@ -19157,7 +19157,9 @@ func (o GlobalConfigStorageProviderAwsSsmHousekeeperLambdaArtifactS3PtrOutput) O
 }
 
 type GlobalConfigStorageProviderAwsSsmParameters struct {
-	Tags map[string]string `pulumi:"tags"`
+	Max_concurrent_invocations *float64          `pulumi:"max_concurrent_invocations"`
+	Max_writes_per_second      *float64          `pulumi:"max_writes_per_second"`
+	Tags                       map[string]string `pulumi:"tags"`
 }
 
 // GlobalConfigStorageProviderAwsSsmParametersInput is an input type that accepts GlobalConfigStorageProviderAwsSsmParametersArgs and GlobalConfigStorageProviderAwsSsmParametersOutput values.
@@ -19172,7 +19174,9 @@ type GlobalConfigStorageProviderAwsSsmParametersInput interface {
 }
 
 type GlobalConfigStorageProviderAwsSsmParametersArgs struct {
-	Tags pulumi.StringMapInput `pulumi:"tags"`
+	Max_concurrent_invocations pulumi.Float64PtrInput `pulumi:"max_concurrent_invocations"`
+	Max_writes_per_second      pulumi.Float64PtrInput `pulumi:"max_writes_per_second"`
+	Tags                       pulumi.StringMapInput  `pulumi:"tags"`
 }
 
 func (GlobalConfigStorageProviderAwsSsmParametersArgs) ElementType() reflect.Type {
@@ -19252,6 +19256,14 @@ func (o GlobalConfigStorageProviderAwsSsmParametersOutput) ToGlobalConfigStorage
 	}).(GlobalConfigStorageProviderAwsSsmParametersPtrOutput)
 }
 
+func (o GlobalConfigStorageProviderAwsSsmParametersOutput) Max_concurrent_invocations() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GlobalConfigStorageProviderAwsSsmParameters) *float64 { return v.Max_concurrent_invocations }).(pulumi.Float64PtrOutput)
+}
+
+func (o GlobalConfigStorageProviderAwsSsmParametersOutput) Max_writes_per_second() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GlobalConfigStorageProviderAwsSsmParameters) *float64 { return v.Max_writes_per_second }).(pulumi.Float64PtrOutput)
+}
+
 func (o GlobalConfigStorageProviderAwsSsmParametersOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GlobalConfigStorageProviderAwsSsmParameters) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -19278,6 +19290,24 @@ func (o GlobalConfigStorageProviderAwsSsmParametersPtrOutput) Elem() GlobalConfi
 		var ret GlobalConfigStorageProviderAwsSsmParameters
 		return ret
 	}).(GlobalConfigStorageProviderAwsSsmParametersOutput)
+}
+
+func (o GlobalConfigStorageProviderAwsSsmParametersPtrOutput) Max_concurrent_invocations() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GlobalConfigStorageProviderAwsSsmParameters) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Max_concurrent_invocations
+	}).(pulumi.Float64PtrOutput)
+}
+
+func (o GlobalConfigStorageProviderAwsSsmParametersPtrOutput) Max_writes_per_second() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GlobalConfigStorageProviderAwsSsmParameters) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Max_writes_per_second
+	}).(pulumi.Float64PtrOutput)
 }
 
 func (o GlobalConfigStorageProviderAwsSsmParametersPtrOutput) Tags() pulumi.StringMapOutput {
@@ -35523,7 +35553,9 @@ func (o MultiRunnerConfigStorageProviderAwsSsmHousekeeperLambdaArtifactS3PtrOutp
 }
 
 type MultiRunnerConfigStorageProviderAwsSsmParameters struct {
-	Tags map[string]string `pulumi:"tags"`
+	Max_concurrent_invocations *float64          `pulumi:"max_concurrent_invocations"`
+	Max_writes_per_second      *float64          `pulumi:"max_writes_per_second"`
+	Tags                       map[string]string `pulumi:"tags"`
 }
 
 // MultiRunnerConfigStorageProviderAwsSsmParametersInput is an input type that accepts MultiRunnerConfigStorageProviderAwsSsmParametersArgs and MultiRunnerConfigStorageProviderAwsSsmParametersOutput values.
@@ -35538,7 +35570,9 @@ type MultiRunnerConfigStorageProviderAwsSsmParametersInput interface {
 }
 
 type MultiRunnerConfigStorageProviderAwsSsmParametersArgs struct {
-	Tags pulumi.StringMapInput `pulumi:"tags"`
+	Max_concurrent_invocations pulumi.Float64PtrInput `pulumi:"max_concurrent_invocations"`
+	Max_writes_per_second      pulumi.Float64PtrInput `pulumi:"max_writes_per_second"`
+	Tags                       pulumi.StringMapInput  `pulumi:"tags"`
 }
 
 func (MultiRunnerConfigStorageProviderAwsSsmParametersArgs) ElementType() reflect.Type {
@@ -35618,6 +35652,14 @@ func (o MultiRunnerConfigStorageProviderAwsSsmParametersOutput) ToMultiRunnerCon
 	}).(MultiRunnerConfigStorageProviderAwsSsmParametersPtrOutput)
 }
 
+func (o MultiRunnerConfigStorageProviderAwsSsmParametersOutput) Max_concurrent_invocations() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v MultiRunnerConfigStorageProviderAwsSsmParameters) *float64 { return v.Max_concurrent_invocations }).(pulumi.Float64PtrOutput)
+}
+
+func (o MultiRunnerConfigStorageProviderAwsSsmParametersOutput) Max_writes_per_second() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v MultiRunnerConfigStorageProviderAwsSsmParameters) *float64 { return v.Max_writes_per_second }).(pulumi.Float64PtrOutput)
+}
+
 func (o MultiRunnerConfigStorageProviderAwsSsmParametersOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v MultiRunnerConfigStorageProviderAwsSsmParameters) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -35644,6 +35686,24 @@ func (o MultiRunnerConfigStorageProviderAwsSsmParametersPtrOutput) Elem() MultiR
 		var ret MultiRunnerConfigStorageProviderAwsSsmParameters
 		return ret
 	}).(MultiRunnerConfigStorageProviderAwsSsmParametersOutput)
+}
+
+func (o MultiRunnerConfigStorageProviderAwsSsmParametersPtrOutput) Max_concurrent_invocations() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *MultiRunnerConfigStorageProviderAwsSsmParameters) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Max_concurrent_invocations
+	}).(pulumi.Float64PtrOutput)
+}
+
+func (o MultiRunnerConfigStorageProviderAwsSsmParametersPtrOutput) Max_writes_per_second() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *MultiRunnerConfigStorageProviderAwsSsmParameters) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Max_writes_per_second
+	}).(pulumi.Float64PtrOutput)
 }
 
 func (o MultiRunnerConfigStorageProviderAwsSsmParametersPtrOutput) Tags() pulumi.StringMapOutput {

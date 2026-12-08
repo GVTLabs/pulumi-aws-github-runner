@@ -5,6 +5,7 @@ package com.pulumi.githubrunner.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Double;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
@@ -16,6 +17,20 @@ public final class GlobalConfigStorageProviderAwsSsmParametersArgs extends com.p
 
     public static final GlobalConfigStorageProviderAwsSsmParametersArgs Empty = new GlobalConfigStorageProviderAwsSsmParametersArgs();
 
+    @Import(name="max_concurrent_invocations")
+    private @Nullable Output<Double> max_concurrent_invocations;
+
+    public Optional<Output<Double>> max_concurrent_invocations() {
+        return Optional.ofNullable(this.max_concurrent_invocations);
+    }
+
+    @Import(name="max_writes_per_second")
+    private @Nullable Output<Double> max_writes_per_second;
+
+    public Optional<Output<Double>> max_writes_per_second() {
+        return Optional.ofNullable(this.max_writes_per_second);
+    }
+
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
@@ -26,6 +41,8 @@ public final class GlobalConfigStorageProviderAwsSsmParametersArgs extends com.p
     private GlobalConfigStorageProviderAwsSsmParametersArgs() {}
 
     private GlobalConfigStorageProviderAwsSsmParametersArgs(GlobalConfigStorageProviderAwsSsmParametersArgs $) {
+        this.max_concurrent_invocations = $.max_concurrent_invocations;
+        this.max_writes_per_second = $.max_writes_per_second;
         this.tags = $.tags;
     }
 
@@ -45,6 +62,24 @@ public final class GlobalConfigStorageProviderAwsSsmParametersArgs extends com.p
 
         public Builder(GlobalConfigStorageProviderAwsSsmParametersArgs defaults) {
             $ = new GlobalConfigStorageProviderAwsSsmParametersArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder max_concurrent_invocations(@Nullable Output<Double> max_concurrent_invocations) {
+            $.max_concurrent_invocations = max_concurrent_invocations;
+            return this;
+        }
+
+        public Builder max_concurrent_invocations(Double max_concurrent_invocations) {
+            return max_concurrent_invocations(Output.of(max_concurrent_invocations));
+        }
+
+        public Builder max_writes_per_second(@Nullable Output<Double> max_writes_per_second) {
+            $.max_writes_per_second = max_writes_per_second;
+            return this;
+        }
+
+        public Builder max_writes_per_second(Double max_writes_per_second) {
+            return max_writes_per_second(Output.of(max_writes_per_second));
         }
 
         public Builder tags(@Nullable Output<Map<String,String>> tags) {
